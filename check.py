@@ -20,6 +20,13 @@ for size, run in report["runs"].items():
     assert run["validation_counts"][0] >= 0.9 * report["splits"]["validation"][1]
     assert 0 <= run["ap"] <= 1
     tp, fp = curve[run["cutoff_pct"]]
+    expected_headline = {
+        "96": (56, 232, 163),
+        "224": (43, 384, 793),
+    }
+    assert (run["cutoff_pct"], tp, fp) == expected_headline[size], (
+        f"headline count drift for {size}px: got {(run['cutoff_pct'], tp, fp)}"
+    )
     times = run["encoder_ms"]
     assert len(times) == 200 and min(times) > 0
     print(
